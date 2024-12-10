@@ -85,6 +85,6 @@ class TelegramBot:
         app.run_polling()
 
 if __name__ == "__main__":
-    TOKEN = "YOUR_BOT_TOKEN_HERE"
+    TOKEN = "***REMOVED***"
     bot = TelegramBot(TOKEN)
     bot.run()
