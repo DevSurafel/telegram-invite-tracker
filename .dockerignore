@@ -1,0 +1,9 @@
+.git
+.github
+.env
+*.db
+*.db-*
+__pycache__
+.pytest_cache
+tests
+.DS_Store

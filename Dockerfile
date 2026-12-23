@@ -1,20 +1,21 @@
-# Use an official Python runtime as the base image
-FROM python:3.9-slim
+FROM python:3.12-slim
 
-# Set the working directory in the container
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    DATABASE_PATH=/data/invites.db
+
 WORKDIR /app
 
-# Copy the requirements file into the container
 COPY requirements.txt .
-
-# Install any needed packages specified in requirements.txt
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Copy the rest of the application code into the container
-COPY . .
+COPY bot.py .
+COPY invite_tracker ./invite_tracker
 
-# Make port 80 available to the world outside this container (if your bot needs to listen on a port)
-EXPOSE 80
+# SQLite database lives on a volume so counts survive restarts
+RUN useradd --create-home bot && mkdir -p /data && chown bot /data
+USER bot
+VOLUME ["/data"]
 
-# Run bot.py when the container launches
+# Long-polling bot: no port needs to be exposed
 CMD ["python", "bot.py"]
