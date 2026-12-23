@@ -2,7 +2,7 @@
 
 **A Telegram bot that gives every member a personal invite link and counts the real people who join a group or channel through it.**
 
-[![CI](https://github.com/DevSurafel/TELEGRAM-INVITE-TRACKER/actions/workflows/ci.yml/badge.svg)](https://github.com/DevSurafel/TELEGRAM-INVITE-TRACKER/actions/workflows/ci.yml)
+[![CI](https://github.com/DevSurafel/telegram-invite-tracker/actions/workflows/ci.yml/badge.svg)](https://github.com/DevSurafel/telegram-invite-tracker/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
 ![python-telegram-bot](https://img.shields.io/badge/python--telegram--bot-21%2B-26A5E4?logo=telegram&logoColor=white)
 ![SQLite](https://img.shields.io/badge/SQLite-storage-003B57?logo=sqlite&logoColor=white)
@@ -77,8 +77,8 @@ To find `TARGET_CHAT_ID`, add the bot to the group, send a message there and ope
 ## Setup
 
 ```bash
-git clone https://github.com/DevSurafel/TELEGRAM-INVITE-TRACKER.git
-cd TELEGRAM-INVITE-TRACKER
+git clone https://github.com/DevSurafel/telegram-invite-tracker.git
+cd telegram-invite-tracker
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env   # then edit .env
