@@ -1,8 +1,2 @@
-flask
-python-telegram-bot==20.3
-firebase-admin
-gunicorn
-python-dotenv
-pyrogram
-tgcrypto
-nest_asyncio
+python-telegram-bot>=21.6,<23
+python-dotenv>=1.0
