@@ -1,256 +1,169 @@
-# Telegram Invite Tracker Bot
+# Telegram Invite Tracker
 
-A Telegram bot built with Python that tracks user invitations and rewards them with virtual ETB (Ethiopian Birr) currency. Users earn 50 ETB per successful invite and can withdraw after reaching 200 invites.
+**A Telegram bot that gives every member a personal invite link and counts the real people who join a group or channel through it.**
 
-## Features
-
-### Core Functionality
-- **Invite Tracking**: Automatically tracks the number of invitations each user makes
-- **Unique ID Generation**: Creates unique 8-character alphanumeric codes for each user
-- **Reward System**: 
-  - 50 ETB per successful invite
-  - Minimum 200 invites required for withdrawal
-  - Automatic withdrawal key generation upon reaching milestone
-- **Progress Monitoring**: Real-time invite progress with interactive buttons
-- **Smart Number Processing**: 
-  - Accepts user input for invite counts with intelligent validation
-  - Randomized calculation algorithms to prevent gaming
-  - Ignores numbers greater than 500
-  - Tracks maximum numbers to prevent count manipulation
-
-### User Interface
-- **Interactive Buttons**:
-  - **Check**: View current invite progress
-  - **Key🔑**: Get withdrawal key (available after 200 invites)
-- **Multilingual Support**: Interface in Oromo language
-- **Responsive Messages**: Dynamic typing indicators and processing animations
-- **Inline Keyboard**: Easy navigation with callback buttons
-
-### Technical Features
-- **Asynchronous Processing**: Built with async/await for optimal performance
-- **Nested Event Loop Support**: Uses `nest_asyncio` for compatibility
-- **Environment Variables**: Secure token management with `.env` file
-- **Error Handling**: Comprehensive logging and error management
-- **Data Persistence**: In-memory storage for user data and invite counts
-- **Rate Limiting**: Random delays (1-5 seconds) for processing messages
-
-## Project Structure
-
-```
-.
-├── bot.py                 # Main bot application
-├── requirements.txt       # Python dependencies
-├── Dockerfile            # Docker containerization
-├── Procfile              # Heroku deployment configuration
-├── .env                  # Environment variables (not in repo)
-└── README.md             # Project documentation
-```
-
-## Prerequisites
-
-- Python 3.9 or higher
-- Telegram Bot Token from [@BotFather](https://t.me/botfather)
-- pip (Python package manager)
-
-## Installation
-
-### 1. Clone the Repository
-```bash
-git clone <your-repository-url>
-cd <repository-name>
-```
-
-### 2. Install Dependencies
-```bash
-pip install -r requirements.txt
-```
-
-### 3. Configure Environment Variables
-Create a `.env` file in the root directory:
-```env
-TELEGRAM_BOT_TOKEN=your_telegram_bot_token_here
-```
-
-**To get your Telegram Bot Token:**
-1. Open Telegram and search for [@BotFather](https://t.me/botfather)
-2. Send `/newbot` and follow the instructions
-3. Copy the token provided
-4. Paste it in your `.env` file
-
-## Usage
-
-### Running Locally
-```bash
-python bot.py
-```
-
-### Running with Docker
-```bash
-# Build the Docker image
-docker build -t telegram-invite-bot .
-
-# Run the container
-docker run -d --env-file .env telegram-invite-bot
-```
-
-### Deploying to Heroku
-```bash
-# Login to Heroku
-heroku login
-
-# Create a new Heroku app
-heroku create your-app-name
-
-# Set environment variables
-heroku config:set TELEGRAM_BOT_TOKEN=your_telegram_bot_token_here
-
-# Deploy
-git push heroku main
-```
-
-## Bot Commands
-
-| Command | Description |
-|---------|-------------|
-| `/start` | Initialize the bot and view your invite progress |
-| `/send_invite_code <CODE>` | Submit an inviter's code to credit them |
-
-## How It Works
-
-### For New Users
-1. Start the bot with `/start`
-2. Receive your unique invite code
-3. Share your code with friends
-4. Track your progress in real-time
-
-### For Invited Users
-1. Use `/send_invite_code <INVITER_CODE>` to submit the code
-2. The inviter receives 50 ETB credit
-3. Start inviting others to earn your own rewards
-
-### Earning Withdrawals
-1. Invite 200 people to unlock withdrawal
-2. Click "Key🔑" button to receive your 6-digit withdrawal key
-3. Use the key to claim your 10,000 ETB reward
-
-## Configuration
-
-### Customizable Values (in `bot.py`)
-```python
-# Line 46: ETB per invite
-balance = invite_count * 50  # Change 50 to desired amount
-
-# Line 48: Minimum invites for withdrawal
-remaining = max(200 - invite_count, 0)  # Change 200 to desired threshold
-
-# Line 126: Maximum number limit
-if number > 500:  # Change 500 to adjust validation
-
-# Line 165: Random subtraction range
-subtract_value = random.randint(100, 150)  # Adjust algorithm parameters
-```
-
-## Dependencies
-
-```
-flask==latest
-python-telegram-bot==20.3
-firebase-admin==latest
-gunicorn==latest
-python-dotenv==latest
-pyrogram==latest
-tgcrypto==latest
-nest_asyncio==latest
-```
-
-## Architecture
-
-### Data Structure
-```python
-invite_counts = {
-    user_id: {
-        'invite_count': int,      # Number of successful invites
-        'first_name': str,        # User's first name
-        'withdrawal_key': int,    # 6-digit withdrawal key
-        'user_id': int           # Telegram user ID
-    }
-}
-
-user_unique_ids = {
-    user_id: str  # 8-character unique code
-}
-
-user_max_numbers = {
-    user_id: int  # Largest number posted by user
-}
-```
-
-## Security Considerations
-
-⚠️ **Important Security Notes:**
-1. **Never commit `.env` file** to version control
-2. **Rotate bot token** if accidentally exposed
-3. **Use environment variables** for all sensitive data
-4. **Monitor bot logs** for suspicious activity
-5. **Implement rate limiting** in production
-
-### Create `.env.example`
-```bash
-# Copy this file to .env and fill in your actual values
-TELEGRAM_BOT_TOKEN=your_token_here
-```
-
-## Troubleshooting
-
-### Bot Not Responding
-- Verify bot token is correct in `.env`
-- Check if bot is running: `ps aux | grep bot.py`
-- Review logs for error messages
-
-### Import Errors
-```bash
-pip install --upgrade -r requirements.txt
-```
-
-### Event Loop Issues
-- The bot uses `nest_asyncio` to handle nested loops
-- If issues persist, restart the bot process
-
-## Contributing
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
-
-## License
-
-This project is open-source and available under the MIT License.
-
-## Support
-
-For issues, questions, or contributions:
-- Open an issue on GitHub
-
-## Changelog
-
-### Version 1.0.0
-- Initial release
-- Core invite tracking functionality
-- Reward system with ETB currency
-- Unique ID generation
-- Interactive keyboard buttons
-- Multilingual support (Oromo)
-
-
-
-## Acknowledgments
-
-- Built with [python-telegram-bot](https://github.com/python-telegram-bot/python-telegram-bot)
-- Inspired by referral reward systems
-- Community feedback and contributions
+[![CI](https://github.com/DevSurafel/TELEGRAM-INVITE-TRACKER/actions/workflows/ci.yml/badge.svg)](https://github.com/DevSurafel/TELEGRAM-INVITE-TRACKER/actions/workflows/ci.yml)
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
+![python-telegram-bot](https://img.shields.io/badge/python--telegram--bot-21%2B-26A5E4?logo=telegram&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-storage-003B57?logo=sqlite&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 ---
 
-**Made with ❤️ for the Ethiopian Telegram community**
+## Overview
+
+Community admins often want to know who is actually bringing new people in. This bot answers that with data Telegram itself provides:
+
+1. A user sends `/mylink` and gets a personal invite link to your group or channel.
+2. When someone joins through that link, Telegram sends the bot a `chat_member` update that includes the invite link used.
+3. The bot credits the join to the link owner, stores it in SQLite, and (optionally) sends the inviter a short "someone joined" message.
+4. If the member later leaves, the bot records that too, so stats show both **total** and **still in the group**.
+
+Nothing is typed in by users and nothing is estimated: every number comes from a real join event.
+
+The interface is bilingual: **Afaan Oromoo** (default) and **English**, switchable per user with `/language`.
+
+## Features
+
+- **Personal invite links** created with `createChatInviteLink`, one per user, named `inv-<user_id>` and reused on every `/mylink`.
+- **Real join attribution** through `ChatMemberHandler`; joins without a tracked link, bots and self-invites are ignored.
+- **Net invites**: leaves are tracked, `/stats` shows total, active and left.
+- **Anti-farming**: a member is credited once per chat. Leaving and rejoining (even through another person's link) does not create a second credit.
+- **Leaderboard** with `/top`, ranked by active invites.
+- **Admin tools**: `/export` sends a CSV report, `/reset confirm` clears all credits (links are kept). Admins are set with `ADMIN_IDS`.
+- **Inviter notifications** when someone joins through their link (can be turned off).
+- **Persistent SQLite storage**, safe to mount as a Docker volume.
+- **Bilingual strings in one file** (`invite_tracker/strings.py`), with a test that keeps both languages in sync.
+- **Tests and CI**: pytest suite covering the database, attribution rules and the handler, run on GitHub Actions.
+
+## How it works
+
+```mermaid
+sequenceDiagram
+    participant U as Inviter
+    participant B as Bot
+    participant T as Telegram
+    participant F as Friend
+    participant D as SQLite
+
+    U->>B: /mylink
+    B->>T: createChatInviteLink(name="inv-ID")
+    T-->>B: https://t.me/+abc...
+    B->>D: save link -> owner
+    B-->>U: your personal link
+    U->>F: shares link
+    F->>T: joins the group via link
+    T-->>B: chat_member update (invite_link)
+    B->>D: owner_of_link() + record_join()
+    B-->>U: "Friend joined through your link"
+```
+
+| Event | Effect |
+|---|---|
+| New member joins via a tracked link | +1 total, +1 active for the link owner |
+| Same member leaves | active -1, left +1 |
+| Same member rejoins (any link) | active +1 again for the original inviter, no new credit |
+| Join via a link the bot did not create, or no link | ignored |
+| User joins with their own link, or a bot joins | ignored |
+
+## Requirements
+
+- Python 3.10+
+- A bot token from [@BotFather](https://t.me/BotFather)
+- **The bot must be an administrator of the group or channel** with the *Invite users via link* permission. Telegram only sends `chat_member` updates to bots that are admins, and only admins can create invite links. Without this, `/mylink` shows an error and no joins are counted.
+
+To find `TARGET_CHAT_ID`, add the bot to the group, send a message there and open `https://api.telegram.org/bot<TOKEN>/getUpdates`, or forward a group message to a bot such as @RawDataBot. Supergroup and channel IDs start with `-100`.
+
+## Setup
+
+```bash
+git clone https://github.com/DevSurafel/TELEGRAM-INVITE-TRACKER.git
+cd TELEGRAM-INVITE-TRACKER
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env   # then edit .env
+python bot.py
+```
+
+### Environment variables
+
+| Variable | Required | Description |
+|---|---|---|
+| `TELEGRAM_BOT_TOKEN` | yes | Token from @BotFather |
+| `TARGET_CHAT_ID` | yes | ID of the group/channel to track |
+| `ADMIN_IDS` | for admin commands | Comma-separated Telegram user IDs allowed to use `/export` and `/reset` |
+| `DATABASE_PATH` | no | SQLite file, default `invites.db` |
+| `DEFAULT_LANGUAGE` | no | `om` (default) or `en` |
+| `NOTIFY_INVITERS` | no | `true` (default) / `false` |
+| `LEADERBOARD_SIZE` | no | Rows shown by `/top`, default `10` |
+
+## Commands
+
+| Command | Who | Description |
+|---|---|---|
+| `/start` | everyone | Welcome message and command list |
+| `/mylink` | everyone (private chat) | Get or reuse your personal invite link |
+| `/stats` | everyone | Your total, active and left invites plus your rank |
+| `/top` | everyone | Leaderboard by active invites |
+| `/language [om\|en]` | everyone | Switch language (no argument toggles) |
+| `/export` | admins | CSV with `user_id, first_name, username, invite_link, total, active, left` |
+| `/reset confirm` | admins | Delete all invite credits for the tracked chat |
+
+## Deployment
+
+**Docker**
+
+```bash
+docker build -t invite-tracker .
+docker run -d --name invite-tracker --env-file .env -v invite-data:/data invite-tracker
+```
+
+The image runs as a non-root user and stores the database at `/data/invites.db`.
+
+**Heroku / Railway style platforms**
+
+The `Procfile` declares a `worker` process (`python bot.py`). The bot uses long polling, so it does not need a web port. On platforms with an ephemeral filesystem, point `DATABASE_PATH` at a persistent volume or the counts will reset on redeploy.
+
+## Project structure
+
+```
+.
+├── bot.py                    # entry point: config, DB, polling
+├── invite_tracker/
+│   ├── config.py             # env var parsing (ADMIN_IDS, TARGET_CHAT_ID, ...)
+│   ├── db.py                 # SQLite schema, attribution, stats, CSV export
+│   ├── handlers.py           # Telegram command and chat_member handlers
+│   ├── membership.py         # pure join/leave detection helpers
+│   └── strings.py            # Afaan Oromoo + English messages
+├── tests/                    # pytest suite
+├── .github/workflows/ci.yml  # GitHub Actions: compile + tests
+├── .env.example
+├── Dockerfile
+├── Procfile
+└── requirements.txt
+```
+
+## Tests
+
+```bash
+pip install -r requirements-dev.txt
+pytest -q
+```
+
+The suite covers link lookup, single crediting, self-invites, leave/rejoin handling, leaderboard and rank, per-chat isolation, CSV export, config parsing, string completeness, and the `chat_member` handler fed with real `python-telegram-bot` objects.
+
+## Roadmap
+
+- Multiple tracked chats per bot instance
+- Time-boxed contests (leaderboard for a date range)
+- Optional webhook mode
+
+## License
+
+[MIT](LICENSE) © Surafel Diriba
+
+## Author
+
+**Surafel Diriba**
+- GitHub: [@DevSurafel](https://github.com/DevSurafel)
+- Portfolio: [devsurafel.github.io](https://devsurafel.github.io)
